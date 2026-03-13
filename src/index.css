@@ -1,0 +1,48 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+    --card: 0 0% 7%;
+    --card-foreground: 0 0% 100%;
+    --primary: 338 86% 52%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 187 87% 53%;
+    --secondary-foreground: 0 0% 0%;
+    --muted: 260 3% 22%;
+    --muted-foreground: 0 0% 84%;
+    --accent: 187 87% 53%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 80% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 260 3% 22%;
+    --input: 260 3% 22%;
+    --ring: 338 86% 52%;
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground font-body; }
+}
+
+@layer utilities {
+  .neon-text-pink {
+    text-shadow: 0 0 7px hsl(var(--primary)), 0 0 20px hsl(var(--primary) / 0.5);
+  }
+  .neon-text-cyan {
+    text-shadow: 0 0 7px #21DCED, 0 0 20px rgba(33, 220, 237, 0.5);
+  }
+  .neon-border {
+    box-shadow: 0 0 5px hsl(var(--primary) / 0.5), inset 0 0 5px hsl(var(--primary) / 0.1);
+  }
+  .stadium-glow {
+    background: radial-gradient(ellipse at top, rgba(33, 220, 237, 0.06) 0%, transparent 60%);
+  }
+}
