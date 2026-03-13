@@ -13,7 +13,7 @@ export const BADGES: Badge[] = [
   { id: "absolute-unit", name: "Absolute Unit", description: "Got El Clasico right. You're built different, son.", icon: "\uD83D\uDC80" },
   { id: "park-the-bus", name: "Park the Bus", description: "5/5 in practice mode. Mourinho would be proud.", icon: "\uD83D\uDE8C" },
   { id: "gaffa-tape", name: "Gaffa Tape", description: "7-day streak. Holding it all together like Big Sam.", icon: "\uD83D\uDD25" },
-  { id: "var-review", name: "VAR Review", description: "Played all four difficulty tiers. Checked all the angles.", icon: "\uD83D\uDCFA" },
+  { id: "var-review", name: "VAR Review", description: "Played all three difficulty tiers. Checked all the angles.", icon: "\uD83D\uDCFA" },
   { id: "treble-winner", name: "Treble Winner", description: "3-day streak. You're on a proper run.", icon: "\u26BD" },
   { id: "golden-boot", name: "Golden Boot", description: "10 games played. Prolific, that.", icon: "\uD83D\uDC5F" },
   { id: "ballon-dor", name: "Ballon d'Or", description: "50 games played. You need to touch grass. Actual grass.", icon: "\uD83C\uDFC6" },
@@ -81,8 +81,8 @@ export function checkAndUnlockBadges(
     if (streak >= 7) unlock("gaffa-tape");
   }
 
-  // VAR Review - all 4 difficulties
-  if (stats.difficultiesPlayed.length >= 4) unlock("var-review");
+  // VAR Review - all 3 difficulties
+  if (stats.difficultiesPlayed.length >= 3) unlock("var-review");
 
   // Games played
   if (stats.gamesPlayed >= 10) unlock("golden-boot");

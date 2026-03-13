@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <!-- Outer rounded play triangle - cyan -->
+  <path d="M30 12.68c-8 -4.62 -18 1.15 -18 10.39v73.86c0 9.24 10 15.01 18 10.39l63.96 -36.93c8 -4.62 8 -16.16 0 -20.78L30 12.68Z" fill="#21DCED"/>
+  <!-- Inner play triangle - pink -->
+  <path d="M34 25.6c-4 -2.31 -9 0.58 -9 5.2v58.4c0 4.62 5 7.51 9 5.2l50.57 -29.2c4 -2.31 4 -8.09 0 -10.4L34 25.6Z" fill="#EC1C5C"/>
+</svg>

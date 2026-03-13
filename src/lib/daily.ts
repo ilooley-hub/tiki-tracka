@@ -22,10 +22,11 @@ export function getTodayStr(): string {
   return new Date().toISOString().split("T")[0];
 }
 
-export function getDailySong(dateStr: string): FifaSong {
+/** Returns `count` deterministic songs for a given date via seeded PRNG. */
+export function getDailySongs(dateStr: string, count = 5): FifaSong[] {
   const rng = mulberry32(dateToSeed(dateStr));
   const shuffled = [...validSongs].sort(() => rng() - 0.5);
-  return shuffled[0];
+  return shuffled.slice(0, count);
 }
 
 // --- localStorage ---
@@ -34,7 +35,7 @@ export interface DailyResult {
   date: string;
   score: number;
   correct: boolean;
-  result: RoundResult;
+  results: RoundResult[];
   difficulty: string;
   completedAt: string;
 }
@@ -85,7 +86,8 @@ const EPOCH = new Date("2025-01-01").getTime();
 
 export function generateDailyShareText(result: DailyResult): string {
   const dayNum = Math.floor((new Date(result.date).getTime() - EPOCH) / 86400000) + 1;
-  const emoji = result.correct ? "\u2705" : "\u274C";
-  const pts = result.score;
-  return `\u26BD\uD83C\uDFB5 Tiki-Tracka #${dayNum}\n${emoji} ${pts > 0 ? pts + "pts" : "Sacked."}\nDifficulty: ${result.difficulty}\n\nPlay today: tiki-tracka.com`;
+  const correctCount = result.results.filter(r => r.correct).length;
+  const total = result.results.length;
+  const pips = result.results.map(r => r.correct ? "\u2705" : "\u274C").join("");
+  return `\u26BD\uD83C\uDFB5 Tiki-Tracka #${dayNum}\n${pips} ${correctCount}/${total} \u2014 ${result.score}pts\nDifficulty: ${result.difficulty}\n\nPlay today: tiki-tracka.com`;
 }

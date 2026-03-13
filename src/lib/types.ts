@@ -1,4 +1,4 @@
-export type Difficulty = "sunday-league" | "championship" | "champions-league" | "el-clasico";
+export type Difficulty = "sunday-league" | "champions-league" | "el-clasico";
 
 export interface RoundResult {
   songId: number;
@@ -7,6 +7,8 @@ export interface RoundResult {
   guessedYear: number | null;
   correctYear: number;
   points: number;
+  speedBonus: number;
+  timeMs: number;
 }
 
 export type GameMode =
@@ -30,21 +32,18 @@ export interface LeaderboardEntry {
 
 export const POINTS_BY_DIFFICULTY: Record<Difficulty, number> = {
   "sunday-league": 100,
-  "championship": 250,
   "champions-league": 500,
   "el-clasico": 1000,
 };
 
 export const DIFFICULTY_LABELS: Record<Difficulty, string> = {
   "sunday-league": "Sunday League",
-  "championship": "Championship",
   "champions-league": "Champions League",
   "el-clasico": "El Clasico",
 };
 
-export const DIFFICULTY_STARS: Record<Difficulty, string> = {
-  "sunday-league": "star",
-  "championship": "star star",
-  "champions-league": "star star star",
-  "el-clasico": "skull",
+export const DIFFICULTY_ICONS: Record<Difficulty, string> = {
+  "sunday-league": "\u2B50",
+  "champions-league": "\u2B50\u2B50\u2B50",
+  "el-clasico": "\uD83D\uDC80",
 };

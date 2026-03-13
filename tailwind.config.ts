@@ -12,7 +12,7 @@ export default {
     },
     extend: {
       fontFamily: {
-        display: ["Barlow Condensed", "sans-serif"],
+        display: ["Chakra Petch", "sans-serif"],
         body: ["Inter", "sans-serif"],
       },
       colors: {
